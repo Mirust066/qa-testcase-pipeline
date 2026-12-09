@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+shots/
+tmp/
+*.log
+*.err
+*.tmp
+update/
+*.exe
+inst-err.png
+.DS_Store
+Thumbs.db
+.agents/

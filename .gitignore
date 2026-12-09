@@ -1,0 +1,42 @@
+# ---- Node / Electron ----
+node_modules/
+dist/
+out/
+build/
+release/
+*.asar
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# ---- 打包产物 ----
+*.exe
+*.msi
+*.dmg
+*.AppImage
+*.zip
+
+# ---- 工具增量目录 ----
+update/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 本地私有材料（绝不入库）----
+private/
+*.local.*
+.env
+.env.*

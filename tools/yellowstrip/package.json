@@ -1,0 +1,91 @@
+{
+  "name": "yellowstrip",
+  "productName": "黄条",
+  "version": "1.0.7",
+  "private": true,
+  "description": "透明桌面插件：待办、日历、便签、天气时间",
+  "author": "卢靖元 (Mirust066)",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "build:main": "node scripts/build.mjs",
+    "build:renderer": "vite build",
+    "build": "npm run build:renderer && npm run build:main",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run.ps1",
+    "start:fast": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run.ps1 -SkipBuild",
+    "preview": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-preview.ps1",
+    "dev": "node scripts/dev.mjs",
+    "make:ico": "node scripts/make-ico.mjs",
+    "pack": "electron-builder --dir",
+    "dist:inno": "node scripts/make-installer.mjs",
+    "dist:nsis": "electron-builder --win nsis",
+    "dist": "electron-builder --dir && node scripts/make-installer.mjs",
+    "update:pack": "node scripts/publish-update.mjs"
+  },
+  "dependencies": {
+    "koffi": "^2.9.0",
+    "lunar-javascript": "^1.7.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.3.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  },
+  "build": {
+    "appId": "cn.yellowstrip.desktop",
+    "productName": "黄条",
+    "copyright": "Copyright © 2026 黄条",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/**/*.map",
+      "assets/icon.png",
+      "assets/icon@2x.png",
+      "package.json",
+      "node_modules/koffi/**/*"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/koffi/**/*"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "黄条-${version}-安装包.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "黄条",
+      "uninstallDisplayName": "黄条",
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "language": "2052",
+      "runAfterFinish": true
+    }
+  }
+}

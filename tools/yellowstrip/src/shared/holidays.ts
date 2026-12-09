@@ -1,0 +1,83 @@
+import type { HolidayEntry } from './types'
+
+/**
+ * 调休安排（放假 / 补班）。法定节日名称由农历规则实时计算，
+ * 这里只维护「调休」这种政策性安排，改起来最省事。
+ *
+ * 数据来源：国务院办公厅节假日安排通知。
+ * 每年公布后往数组里追加即可，或直接在应用数据目录的 holidays.json 覆盖。
+ */
+export const HOLIDAY_OVERRIDES: HolidayEntry[] = [
+  // 2024
+  { date: '2024-01-01', name: '元旦', type: 'holiday' },
+  { date: '2024-02-10', name: '春节', type: 'holiday' },
+  { date: '2024-02-11', name: '春节', type: 'holiday' },
+  { date: '2024-02-12', name: '春节', type: 'holiday' },
+  { date: '2024-02-13', name: '春节', type: 'holiday' },
+  { date: '2024-02-14', name: '春节', type: 'holiday' },
+  { date: '2024-02-15', name: '春节', type: 'holiday' },
+  { date: '2024-02-16', name: '春节', type: 'holiday' },
+  { date: '2024-02-17', name: '春节', type: 'holiday' },
+  { date: '2024-02-04', name: '春节调休', type: 'workday' },
+  { date: '2024-02-18', name: '春节调休', type: 'workday' },
+  { date: '2024-04-04', name: '清明', type: 'holiday' },
+  { date: '2024-04-05', name: '清明', type: 'holiday' },
+  { date: '2024-04-06', name: '清明', type: 'holiday' },
+  { date: '2024-04-07', name: '清明调休', type: 'workday' },
+  { date: '2024-05-01', name: '劳动节', type: 'holiday' },
+  { date: '2024-05-02', name: '劳动节', type: 'holiday' },
+  { date: '2024-05-03', name: '劳动节', type: 'holiday' },
+  { date: '2024-05-04', name: '劳动节', type: 'holiday' },
+  { date: '2024-05-05', name: '劳动节', type: 'holiday' },
+  { date: '2024-04-28', name: '劳动节调休', type: 'workday' },
+  { date: '2024-05-11', name: '劳动节调休', type: 'workday' },
+  { date: '2024-06-10', name: '端午', type: 'holiday' },
+  { date: '2024-09-15', name: '中秋', type: 'holiday' },
+  { date: '2024-09-16', name: '中秋', type: 'holiday' },
+  { date: '2024-09-17', name: '中秋', type: 'holiday' },
+  { date: '2024-09-14', name: '中秋调休', type: 'workday' },
+  { date: '2024-10-01', name: '国庆', type: 'holiday' },
+  { date: '2024-10-02', name: '国庆', type: 'holiday' },
+  { date: '2024-10-03', name: '国庆', type: 'holiday' },
+  { date: '2024-10-04', name: '国庆', type: 'holiday' },
+  { date: '2024-10-05', name: '国庆', type: 'holiday' },
+  { date: '2024-10-06', name: '国庆', type: 'holiday' },
+  { date: '2024-10-07', name: '国庆', type: 'holiday' },
+  { date: '2024-09-29', name: '国庆调休', type: 'workday' },
+  { date: '2024-10-12', name: '国庆调休', type: 'workday' },
+
+  // 2025
+  { date: '2025-01-01', name: '元旦', type: 'holiday' },
+  { date: '2025-01-28', name: '春节', type: 'holiday' },
+  { date: '2025-01-29', name: '春节', type: 'holiday' },
+  { date: '2025-01-30', name: '春节', type: 'holiday' },
+  { date: '2025-01-31', name: '春节', type: 'holiday' },
+  { date: '2025-02-01', name: '春节', type: 'holiday' },
+  { date: '2025-02-02', name: '春节', type: 'holiday' },
+  { date: '2025-02-03', name: '春节', type: 'holiday' },
+  { date: '2025-02-04', name: '春节', type: 'holiday' },
+  { date: '2025-01-26', name: '春节调休', type: 'workday' },
+  { date: '2025-02-08', name: '春节调休', type: 'workday' },
+  { date: '2025-04-04', name: '清明', type: 'holiday' },
+  { date: '2025-04-05', name: '清明', type: 'holiday' },
+  { date: '2025-04-06', name: '清明', type: 'holiday' },
+  { date: '2025-05-01', name: '劳动节', type: 'holiday' },
+  { date: '2025-05-02', name: '劳动节', type: 'holiday' },
+  { date: '2025-05-03', name: '劳动节', type: 'holiday' },
+  { date: '2025-05-04', name: '劳动节', type: 'holiday' },
+  { date: '2025-05-05', name: '劳动节', type: 'holiday' },
+  { date: '2025-04-27', name: '劳动节调休', type: 'workday' },
+  { date: '2025-05-31', name: '端午', type: 'holiday' },
+  { date: '2025-06-01', name: '端午', type: 'holiday' },
+  { date: '2025-06-02', name: '端午', type: 'holiday' },
+  { date: '2025-10-01', name: '国庆', type: 'holiday' },
+  { date: '2025-10-02', name: '国庆', type: 'holiday' },
+  { date: '2025-10-03', name: '国庆', type: 'holiday' },
+  { date: '2025-10-04', name: '国庆', type: 'holiday' },
+  { date: '2025-10-05', name: '国庆', type: 'holiday' },
+  { date: '2025-10-06', name: '中秋', type: 'holiday' },
+  { date: '2025-10-07', name: '国庆', type: 'holiday' },
+  { date: '2025-10-08', name: '国庆', type: 'holiday' },
+  { date: '2025-09-28', name: '国庆调休', type: 'workday' },
+  { date: '2025-10-11', name: '国庆调休', type: 'workday' }
+]
