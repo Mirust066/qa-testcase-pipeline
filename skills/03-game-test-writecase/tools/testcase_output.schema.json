@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "测试用例ID",
+      "优先级",
+      "子系统",
+      "功能模块",
+      "测试点",
+      "用例维度-验证目标",
+      "前置条件",
+      "测试步骤",
+      "预期结果",
+      "备注"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "测试用例ID": {
+        "type": "string",
+        "pattern": "^[A-Z]{2,4}-\\d{2}-(?:F\\d{2}-\\d{2}|T\\d{2}-\\d{3}-\\d{2}|L\\d{2}-\\d{2}-\\d{2})$",
+        "maxLength": 30,
+        "description": "F: 4-segment {subsystem}-{module}-F{testpoint}-{case}, e.g. BF-01-F01-01; T: 5-segment {subsystem}-{module}-T{testpoint}-{traversal}-{dimension}, e.g. XP-01-T01-001-02; L: 5-segment {subsystem}-{module}-L{flow}-{dfsNode}-{sub}, e.g. ZX-01-L01-19-01"
+      },
+      "优先级": {
+        "type": "string",
+        "enum": ["P0", "P1", "P2", "P3"]
+      },
+      "子系统": {
+        "type": "string",
+        "minLength": 1
+      },
+      "功能模块": {
+        "type": "string",
+        "minLength": 1
+      },
+      "测试点": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "用例维度-验证目标": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "pattern": "^(正向|反向|边界|异常|UI|持久化|关联)-",
+        "description": "Format: {维度}-{验证内容}, e.g. 正向-验证技能冷却结束后可再次释放; 遍历用例特化实例具体规则（含配置表文案/数值）"
+      },
+      "前置条件": {
+        "type": "array",
+        "items": {"type": "string", "maxLength": 200},
+        "minItems": 1
+      },
+      "测试步骤": {
+        "type": "array",
+        "items": {"type": "string", "maxLength": 200},
+        "minItems": 1
+      },
+      "预期结果": {
+        "type": "array",
+        "items": {"type": "string", "maxLength": 200},
+        "minItems": 1
+      },
+      "备注": {
+        "type": "array",
+        "items": {"type": "string"}
+      }
+    }
+  }
+}
