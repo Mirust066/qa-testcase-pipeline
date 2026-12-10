@@ -12,7 +12,7 @@
 
 | 仓库 | 是什么 |
 |---|---|
-| **本仓** [qa-testcase-pipeline](https://github.com/Mirust066/qa-testcase-pipeline) | 方法论 + 案例 + 口径 + **五个自研 Skill 原件**（103 文件 / 约 1.65 MB） |
+| **本仓** [qa-testcase-pipeline](https://github.com/Mirust066/qa-testcase-pipeline) | 方法论 + 案例 + 口径 + **五个自研 Skill 原件**（99 文件 / 约 1.44 MB） |
 | [**qa-reader**](https://github.com/Mirust066/qa-reader) | 自研只读工作台的**完整源码**（146 文件 / 3.6 MB，43 个模块 + 42 个测试模块 + DSH 插件），已脱敏 |
 
 ---
@@ -28,7 +28,7 @@
 
 ### 1.2 工程化传播：做出来，也让它被别人用起来
 
-- 内部 Skill 仓库 **603 次提交 / 5 个核心 Skill**（合计 103 文件 / 约 1.65 MB，全部收在本仓 [skills/](skills/)），含配置包一键安装；组内同事由我负责讲、装、调。
+- 内部 Skill 仓库 **603 次提交 / 5 个核心 Skill**（合计 99 文件 / 约 1.44 MB，全部收在本仓 [skills/](skills/)），含配置包一键安装；组内同事由我负责讲、装、调。
 - 自研只读工作台 **[qa-reader](https://github.com/Mirust066/qa-reader)**（**338 次提交**，源码已开源）：把上千个产物文件（框架行 → 知识库 → 测试点 → 用例）变成可逐层钻取的本地索引，无第三方依赖可启动。动机很具体——产物文件上千个之后，我自己也找不到东西了。
 - **部门内 3–5 人实际使用**（整个单机发行组），运营组同事也拿我的产出做示例。
 - 累计 **2,900+ 次提交 / 15 个仓库**（git 统计，含工作仓库与个人仓库）。
@@ -67,7 +67,7 @@
 | [docs/03-case-first-pipeline.md](docs/03-case-first-pipeline.md) | 案例：第一次 AI 流水线 | 失败现场：AI 写出测不了的用例，以及这次失败如何催生门禁设计 |
 | [docs/04-case-unobservable.md](docs/04-case-unobservable.md) | 案例：不可观测断言专项 | 预期里写的东西玩家看不见，怎么系统性排查、分类、清理 |
 | [docs/05-metrics.md](docs/05-metrics.md) | 指标与口径 | 每个数字的来源、计算方式、可信度与局限 |
-| [skills/](skills/) | **五个自研 Skill 原件**（103 文件 / 约 1.65 MB） | ① document-ai-converter ② game-test-framework ③ game-test-writecase ④ code-to-design-knowledgebase ⑤ commit-to-changelog-kbchange；每个都带可执行工具与自校验脚本 |
+| [skills/](skills/) | **五个自研 Skill 原件**（99 文件 / 约 1.44 MB） | ① document-ai-converter ② game-test-framework ③ game-test-writecase ④ code-to-design-knowledgebase ⑤ commit-to-changelog-kbchange；每个都带可执行工具与自校验脚本 |
 | `skills/pipeline-skeleton/` | 流水线最小可跑骨架 | 五个 Skill 的抽象形态：三阶段目录约定 + 门禁清单模板；判据抽象化，不含任何业务口径 |
 | `showcase/` | 工具说明 | `qa-reader.md`：只读工作台的架构说明（**完整源码已另开仓：[qa-reader](https://github.com/Mirust066/qa-reader)**）；`small-tools.md`：预期拆行工具、配置表对比工具的痛点与输入输出 |
 | `tools/` | 纯个人产品 | `yellowstrip/`：工作外做的 Electron 桌面插件，完整代码并入，与职务无关 |
